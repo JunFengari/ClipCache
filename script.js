@@ -1,23 +1,21 @@
-/* temporary snippets content for testing */
-const snippets = [
-    { title: 'git force push', content: 'git push --force-with-lease' },
-    { title: 'git command', content: 'git push --force-with-lease' },
-    { title: 'git basic', content: 'git push --force-with-lease' },
-    { title: 'git something', content: 'git push --force-with-lease' },
-    { title: 'git pull request', content: 'git push --force-with-lease' },
-    { title: 'git update', content: 'git push --force-with-lease' },
-    { title: 'start dev server', content: 'npm run dev' },
-    { title: 'aws thing', content: 'aws cmd' },
-    { title: 'list docker containers', content: 'docker ps -a' },
-    { title: 'kill port 3000', content: 'npx kill-port 3000' },
-];
+/* snippets content retrieval */
+const fs = require('fs');
+const path = require('path');
+const dataPath = path.join(__dirname, 'data/snippets.json');
+let snippets = JSON.parse(fs.readFileSync(dataPath, 'utf-8'));
 
+/* snippet selection and rendering to work nicely */
 let selectedIndex = 0;
 let visibleStart = 0;
 const MAX_VISIBLE = 4;
 let escPressedOnce = false;
 
 const content = document.querySelector('.content');
+
+fs.watchFile(dataPath, () => {
+    snippets = JSON.parse(fs.readFileSync(dataPath, 'utf-8'));
+    renderList(snippets);
+});
 
 function renderList(items) {
     content.innerHTML = '';
@@ -84,6 +82,8 @@ function updateSelection(direction) {
     renderList(filteredSnippets);
 }
 
+// movement along list
+
 document.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowDown') {
         updateSelection(1);
@@ -113,6 +113,8 @@ document.addEventListener('keydown', (e) => {
         input.focus();
     }
 });
+
+// esc to clear search, double esc to close app.
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
         if (escPressedOnce) {
