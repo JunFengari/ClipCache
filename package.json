@@ -1,8 +1,14 @@
 {
-  "name": "electron-app",
-  "version": "1.0.0",
-  "main": "main.js",
-  "scripts": {
-    "start": "electron ."
-  }
+    "name": "electron-app",
+    "version": "1.0.0",
+    "main": "main.js",
+    "scripts": {
+        "start": "electron .",
+        "dev": "electronmon ."
+    },
+    "devDependencies": {
+        "electron": "^41.3.0",
+        "electronmon": "^2.0.4",
+        "nodemon": "^3.1.14"
+    }
 }
