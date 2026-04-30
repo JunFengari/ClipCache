@@ -1,7 +1,9 @@
 {
     "name": "clipcache",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "main": "main.js",
+    "description": "Clipboard snippet launcher",
+    "author": "junfengari",
     "scripts": {
         "start": "electron .",
         "dist": "electron-builder"
@@ -12,5 +14,9 @@
         "win": {
             "target": "portable"
         }
+    },
+    "devDependencies": {
+        "electron": "^41.3.0",
+        "electron-builder": "^26.8.1"
     }
 }
