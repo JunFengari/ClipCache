@@ -22,6 +22,9 @@ body {
 
     display: flex;
     flex-direction: column;
+
+    position: relative;
+    overflow: hidden;
 }
 
 /* allow interaction */
@@ -33,6 +36,12 @@ select {
 }
 
 /* ---------------- HEADER ---------------- */
+.header,
+.content,
+.footer {
+    position: relative;
+    z-index: 2;
+}
 
 .header {
     display: flex;
@@ -102,25 +111,6 @@ select {
     background: #252536;
 }
 
-/* ---------------- CONTENT ---------------- */
-
-/* .content {
-    flex: 1;
-
-    display: flex;
-
-    flex-direction: column;
-    align-items: stretch;
-
-    margin: 16px;
-    padding: 16px;
-
-    border-radius: 12px;
-
-    background: #17131e;
-    border: 1px solid #222;
-} */
-
 /* ---------------- FOOTER ---------------- */
 
 .footer {
@@ -173,4 +163,55 @@ select {
 .snippet.active {
     border-color: #7c3aed;
     background: #1a1a2a;
+
+    box-shadow:
+        0 0 12px rgba(140, 80, 255, 0.25),
+        0 0 30px rgba(140, 80, 255, 0.12);
 }
+
+/* void background */
+/* .void-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    background:
+        radial-gradient(circle at 30% 20%, #2a1b4a, transparent 40%),
+        radial-gradient(circle at 80% 70%, #0b1020, transparent 50%),
+        linear-gradient(180deg, #05050a, #0a0a14);
+
+    filter: blur(0px);
+} */
+
+/* energy overlay */
+/* .energy-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    background:
+        radial-gradient(
+            circle at 50% 50%,
+            rgba(120, 80, 255, 0.12),
+            transparent 60%
+        ),
+        radial-gradient(
+            circle at 20% 80%,
+            rgba(0, 180, 255, 0.08),
+            transparent 50%
+        );
+
+    animation: pulse 6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%,
+    100% {
+        opacity: 0.6;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.9;
+        transform: scale(1.02);
+    }
+} */

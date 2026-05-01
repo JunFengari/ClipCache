@@ -1,4 +1,5 @@
 /* snippets content retrieval */
+const { ipcRenderer } = require('electron');
 const fs = require('fs');
 const path = require('path');
 const dataPath = path.join(__dirname, 'data/snippets.json');
@@ -9,6 +10,7 @@ let selectedIndex = 0;
 let visibleStart = 0;
 const MAX_VISIBLE = 4;
 let escPressedOnce = false;
+let escTimeout = null;
 
 const content = document.querySelector('.content');
 
@@ -84,6 +86,15 @@ function updateSelection(direction) {
 
 // movement along list
 
+function resetUI() {
+    input.value = '';
+    filteredSnippets = snippets;
+    selectedIndex = 0;
+    visibleStart = 0;
+    renderList(filteredSnippets);
+    input.focus();
+}
+
 document.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowDown') {
         updateSelection(1);
@@ -101,46 +112,26 @@ document.addEventListener('keydown', (e) => {
     }
 
     if (e.key === 'Escape') {
-        input.value = '';
+        e.preventDefault();
 
-        filteredSnippets = snippets;
-
-        selectedIndex = 0;
-        visibleStart = 0;
-
-        renderList(filteredSnippets);
-
-        input.focus();
-    }
-});
-
-// esc to clear search, double esc to close app.
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
         if (escPressedOnce) {
-            // second press → close app (or hide UI later)
-            window.close(); // Electron window close
+            ipcRenderer.send('hide-window');
+            escPressedOnce = false;
+            if (escTimeout) {
+                clearTimeout(escTimeout);
+                escTimeout = null;
+            }
             return;
         }
 
-        // first press → reset UI
-        input.value = '';
-
-        filteredSnippets = snippets;
-
-        selectedIndex = 0;
-        visibleStart = 0;
-
-        renderList(filteredSnippets);
-
-        input.focus();
+        resetUI();
 
         escPressedOnce = true;
-
-        // reset flag after short window
-        setTimeout(() => {
+        if (escTimeout) clearTimeout(escTimeout);
+        escTimeout = setTimeout(() => {
             escPressedOnce = false;
-        }, 1000);
+            escTimeout = null;
+        }, 1500);
     }
 });
 

@@ -1,16 +1,17 @@
 {
-    "name": "clipcache",
-    "version": "1.0.1",
+    "name": "voidclip",
+    "version": "1.1.0",
     "main": "main.js",
-    "description": "Clipboard snippet launcher",
+    "description": "A clipboard manager built with Electron.",
     "author": "junfengari",
     "scripts": {
         "start": "electron .",
-        "dist": "electron-builder"
+        "dist": "electron-builder",
+        "dev": "electronmon ."
     },
     "build": {
-        "appId": "com.junfeng.clipcache",
-        "productName": "ClipCache",
+        "appId": "com.junfeng.voidclip",
+        "productName": "VoidClip",
         "win": {
             "target": "portable"
         }

@@ -1,4 +1,4 @@
-const { app, BrowserWindow, globalShortcut } = require('electron');
+const { app, BrowserWindow, globalShortcut, ipcMain } = require('electron');
 
 let win;
 
@@ -30,6 +30,7 @@ app.whenReady().then(() => {
     app.setLoginItemSettings({
         openAtLogin: true,
         openAsHidden: true,
+        path: app.getPath('exe'),
     });
 
     // global shortcut to open palette
@@ -41,6 +42,13 @@ app.whenReady().then(() => {
         } else {
             win.show();
             win.focus();
+        }
+    });
+
+    // hide the window when renderer requests it
+    ipcMain.on('hide-window', () => {
+        if (win && !win.isDestroyed()) {
+            win.hide();
         }
     });
 });
