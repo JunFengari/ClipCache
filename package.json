@@ -7,7 +7,7 @@
     "scripts": {
         "start": "electron .",
         "dist": "electron-builder",
-        "dev": "electronmon ."
+        "dev": "npx electronmon main.js"
     },
     "build": {
         "appId": "com.junfeng.voidclip",

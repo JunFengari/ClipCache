@@ -7,13 +7,13 @@ Video introduction:
 
 ---
 
-### Usage
+## Usage
 
-- summon the app with global shortcut: CTRL + SHIFT + SPACE
+- summon the app with global shortcut: `CTRL + SHIFT + SPACE`
 - type in your search word
-- navigate snippets with ARROW UP and ARROW DOWN
-- clear search bar with ESC
-- send the app back to the void with ESC ESC
+- navigate snippets with `ARROW UP` and `ARROW DOWN`
+- clear search bar with `ESC`
+- send the app back to the void with `ESC ESC`
 
 ---
 
@@ -23,19 +23,44 @@ Electron / JavaScript / HTML/CSS / Node.js
 
 ---
 
+### Platform Support
+
+VoidClip is currently developed and tested on Windows 11.
+MacOS and Linux are not officially supported yet, and the app may not function properly.
+
+---
+
 ### Installing from Releases
 
-Under construction...
+... under construction ...
 
-### Installing locally
+<!-- This version does not support snippet addition.
+Download the latest release:
+Go to the [Releases page](https://github.com/JunFengari/voidclip/releases)
+Download the `.exe` file and run it.
+-->
 
-Under construction...
+---
 
-### Adding snippets
+## Installing locally
+
+- Clone the repository: `git clone https://github.com/JunFengari/voidclip.git`
+- Move to the folder: `cd voidclip`
+- Install dependencies with `npm install`
+- Run in hot-reload electronmon development mode with `npm run dev` (or less recommended, no reload with `npm start`)
+- In development, the app is conjured with the same command as in use, please be sure the real exe is not running in the background during development, cancel any VoidClip processes in the Task Manager before development.
+- Build the desktop app with `npm run dist`. You'll find the exe in the new /dist folder.
+- Add snippets with the instructions below.
+- Make sure to add your app shortcut to your startup applications, so the app is running for when you need it.
+
+---
+
+## Adding snippets
 
 Snippets are stored and added locally in `/data/snippets.json`
+You'll need to create a folder in the main directory called 'data', under which you create the snippets.json file.
 
-Example format:
+Example format of snippets.json:
 
 ```
 [
@@ -52,7 +77,11 @@ Example format:
 ```
 
 Just add your snippets to the json file, and VoidClip will update them automatically to your running exe.
-Future versions of the app will be adding an "Add" feature directly in the app. The Add button exists in the app as a placeholder as of version 1.1.0.
+For security reasons, do not add your passwords to this application, it is not built for that purpose.
+
+Future versions of the app will be implimenting an "Add" feature directly in the app. The Add button exists in the app as a placeholder as of version 1.1.0.
+
+---
 
 ---
 
