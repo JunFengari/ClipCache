@@ -27,11 +27,11 @@ app.whenReady().then(() => {
     createWindow();
 
     // start on login
-    app.setLoginItemSettings({
-        openAtLogin: true,
-        openAsHidden: true,
-        path: app.getPath('exe'),
-    });
+    // app.setLoginItemSettings({
+    //     openAtLogin: true,
+    //     openAsHidden: true,
+    //     path: app.getPath('exe'),
+    // });
 
     // global shortcut to open palette
     globalShortcut.register('Control+Shift+Space', () => {

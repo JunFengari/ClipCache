@@ -52,8 +52,10 @@ const input = document.querySelector('.searchbar input');
 input.addEventListener('input', (e) => {
     const query = e.target.value.toLowerCase();
 
-    filteredSnippets = snippets.filter((s) =>
-        s.title.toLowerCase().includes(query),
+    filteredSnippets = snippets.filter(
+        (s) =>
+            s.title.toLowerCase().includes(query) ||
+            s.content.toLowerCase().includes(query),
     );
 
     selectedIndex = 0;
