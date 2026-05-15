@@ -1,9 +1,9 @@
-# 🌌 VoidClip
+# <h1> <img src="images/voidclip-logo.png" width="40" style="vertical-align: middle;" /> VoidClip </h1>
 
 A fast, keyboard-driven snippet launcher that lets you summon your most-used commands and snippets from the void.
 It's a lightweight desktop app for storing, searching, and instantly copying your most-used snippets, anything you don’t want to keep retyping. It appears as fast as it disappears, so you can keep coding.
 
-Video introduction:
+Video introduction: coming soon...
 
 ---
 
@@ -12,6 +12,7 @@ Video introduction:
 - summon the app with global shortcut: `CTRL + SHIFT + SPACE`
 - type in your search word
 - navigate snippets with `ARROW UP` and `ARROW DOWN`
+- press `ENTER` to automatically copy your snippet
 - clear search bar with `ESC`
 - send the app back to the void with `ESC ESC`
 
@@ -92,4 +93,4 @@ Nasha Wanichwecharungruang's template provides excellent and easy instructions f
 
 GitHub: https://github.com/JunFengari
 
-Portfolio:
+Portfolio: link incoming
