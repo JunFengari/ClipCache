@@ -19,7 +19,7 @@ Video introduction:
 
 ### Tech Stack
 
-Electron / JavaScript / HTML/CSS / Node.js
+Electron / JavaScript / HTML / CSS / Node.js
 
 ---
 

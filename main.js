@@ -1,4 +1,5 @@
 const { app, BrowserWindow, globalShortcut, ipcMain } = require('electron');
+const path = require('path');
 
 let win;
 
@@ -12,6 +13,8 @@ function createWindow() {
         frame: false,
         transparent: false,
         show: false, // 👈 important: start hidden (feels like palette)
+
+        icon: path.join(__dirname, 'images/voidclip-logo.png'),
 
         webPreferences: {
             // contextIsolation: true,
