@@ -77,8 +77,9 @@ Example format of snippets.json:
 
 ```
 
-Just add your snippets to the json file, and VoidClip will update them automatically to your running exe.
+Just add your snippets to the json file. 
 For security reasons, do not add your passwords to this application, it is not built for that purpose.
+--- Automatic snippet updating is not working, this is under construction ---
 
 Future versions of the app will be implimenting an "Add" feature directly in the app. The Add button exists in the app as a placeholder as of version 1.1.0.
 
