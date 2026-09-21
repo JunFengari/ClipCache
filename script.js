@@ -3,6 +3,8 @@ const { ipcRenderer } = require('electron');
 const fs = require('fs');
 const path = require('path');
 const dataPath = path.join(__dirname, 'data/snippets.json');
+// BUG: this path points to the file packaged within the exe, which will not update with changes. Under construction.
+// quick fix: const dataPath = 'path\\to\\your\\snippet\\file';
 let snippets = JSON.parse(fs.readFileSync(dataPath, 'utf-8'));
 
 /* snippet selection and rendering to work nicely */
